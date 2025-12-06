@@ -1,26 +1,70 @@
 @import "tailwindcss";
+@import "@fontsource/jetbrains-mono/index.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #5AF8D3;
+  font-family: "JetBrains Mono", monospace;
+}
+/* Wallet modal fix */
+.wallet-adapter-modal {
+  z-index: 9999 !important;
+}
+.shadow-neon {
+  box-shadow: 0 0 8px #5AF8D3;
+}
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-pulse {
+  animation: blink 1s infinite;
+}
+/* Ghost Fog Background */
+.ghost-fog {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.fog-layer {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  opacity: 0.15; /* temporarily stronger */
+  background: radial-gradient(circle, rgba(90, 248, 211, 0.4) 0%, transparent 70%);
+  filter: blur(140px);
+  animation: drift 40s linear infinite;
+}
+
+.layer1 { top: -50%; left: -50%; animation-duration: 55s; }
+.layer2 { top: -40%; left: -30%; animation-duration: 75s; }
+.layer3 { top: -60%; left: -40%; animation-duration: 95s; }
+
+@keyframes drift {
+  0% { transform: translate(0px, 0px) scale(1.1); }
+  50% { transform: translate(250px, 250px) scale(1.2); }
+  100% { transform: translate(0px, 0px) scale(1.1); }
+}
+@keyframes phantomPulse {
+  0% { opacity: 0.05; }
+  50% { opacity: 0.13; }
+  100% { opacity: 0.05; }
+}
+
+.phantom-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0,255,200,0.15), transparent 70%);
+  animation: phantomPulse 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }

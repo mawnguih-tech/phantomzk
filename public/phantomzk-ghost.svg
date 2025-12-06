@@ -1,0 +1,43 @@
+<svg width="512" height="512" viewBox="0 0 512 512"
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none">
+  
+  <!-- Transparent background -->
+  <rect width="100%" height="100%" fill="none"/>
+
+  <!-- Ghost Body (Neon Outline) -->
+  <path
+    d="M256 80
+       C175 80 110 145 110 225
+       V340
+       C110 370 135 392 160 382
+       L182 372
+       C196 365 212 365 225 372
+       L245 385
+       C260 395 280 395 295 385
+       L315 372
+       C328 365 344 365 358 372
+       L380 382
+       C405 392 430 370 430 340
+       V225
+       C430 145 365 80 256 80
+       Z"
+    stroke="#00FDEB"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glow)"
+  />
+
+  <!-- Eyes -->
+  <circle cx="215" cy="240" r="22" fill="#00FDEB"/>
+  <circle cx="297" cy="240" r="22" fill="#00FDEB"/>
+
+  <!-- Glow Filter -->
+  <defs>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#00FDEB"/>
+    </filter>
+  </defs>
+
+</svg>
